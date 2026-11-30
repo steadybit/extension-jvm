@@ -1,5 +1,12 @@
 # Changelog
 
+## v1.4.3
+
+- chore(deps): bump golang.org/x/net from 0.62.0 to 0.63.0
+- chore(deps): update runc to v1.6.0
+- chore: ignore CVE-2026-39821 for runc until a stable release bumps golang.org/x/net (#501)
+- chore: remove invalid artifacthub.io/images annotation
+
 ## v1.4.2
 
 - chore(deps): bump github.com/moby/moby/api from 1.56.1 to 1.57.0
