@@ -287,8 +287,10 @@ func (f *defaultJavaFacade) LoadAgentPlugin(javaVm JavaVm, plugin string, args s
 		log.Debug().Msgf("Plugin %s loaded for JVM %s", plugin, javaVm.ToInfoString())
 		f.plugins.Add(javaVm.Pid(), plugin)
 		return nil
-	} else {
+	} else if err != nil {
 		return err
+	} else {
+		return fmt.Errorf("the Steadybit Java agent in JVM %s could not load the plugin %s", javaVm.ToInfoString(), plugin)
 	}
 }
 
