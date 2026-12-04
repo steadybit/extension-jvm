@@ -101,19 +101,25 @@ func (j *javaagentAction) Prepare(_ context.Context, state *JavaagentActionState
 
 	state.ValidateAdviceApplied = extutil.ToBool(request.Config["validate"])
 
-	callbackUrl, attackEndpointPort := startAttackEndpoint(javaVm, state.ConfigJson)
+	callbackUrl, attackEndpointPort, err := startAttackEndpoint(javaVm, state.ConfigJson)
+	if err != nil {
+		return nil, err
+	}
 	state.EndpointPort = attackEndpointPort
 	state.CallbackUrl = callbackUrl
 	return nil, nil
 }
 
-func startAttackEndpoint(javaVm jvm.JavaVm, configJson string) (string, int) {
-	attackEndpointPort := jvmhttp.StartAttackHttpServer(javaVm.Pid(), configJson)
+func startAttackEndpoint(javaVm jvm.JavaVm, configJson string) (string, int, error) {
+	attackEndpointPort, err := jvmhttp.StartAttackHttpServer(javaVm.Pid(), configJson)
+	if err != nil {
+		return "", 0, err
+	}
 	// The callback URL is used to send the attack results back to the agent.
 	host := jvm.GetAttachment(javaVm).GetHostAddress()
 	callbackUrl := fmt.Sprintf("http://%s:%d", host, attackEndpointPort)
 	log.Debug().Msgf("Callback URL: %s", callbackUrl)
-	return callbackUrl, attackEndpointPort
+	return callbackUrl, attackEndpointPort, nil
 }
 
 func (j *javaagentAction) Start(_ context.Context, state *JavaagentActionState) (*action_kit_api.StartResult, error) {
