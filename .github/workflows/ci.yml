@@ -102,7 +102,8 @@ jobs:
         if: ${{ startsWith(github.ref, 'refs/tags/') && env.snyk_available == 'true' }}
         env:
           SNYK_TOKEN: ${{ secrets.SNYK_TOKEN }}
-        run: snyk test --severity-threshold=high --project-name="$GITHUB_REPOSITORY" --target-reference="$GITHUB_REF_NAME"
+          SNYK_ORG_ID: ${{ vars.SNYK_ORG_ID }}
+        run: snyk test --org="$SNYK_ORG_ID" --severity-threshold=high --project-name="$GITHUB_REPOSITORY" --target-reference="$GITHUB_REF_NAME"
 
       # Secretless analysis: SonarQube Cloud exchanges the identity of this job for a token that is valid
       # for 30 minutes and for the project bound to this repository only. Pull requests from forks and
