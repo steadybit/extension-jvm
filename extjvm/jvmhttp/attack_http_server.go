@@ -1,6 +1,7 @@
 package jvmhttp
 
 import (
+	"fmt"
 	"github.com/rs/zerolog/log"
 	"io"
 	"net"
@@ -24,7 +25,7 @@ var (
 	attackStatus sync.Map // port -> AttackStatus
 )
 
-func StartAttackHttpServer(pid int32, configJson string) int {
+func StartAttackHttpServer(pid int32, configJson string) (int, error) {
 	serverMuxProbes := http.NewServeMux()
 	serverMuxProbes.Handle("/", handler(handleGetConfig))
 	serverMuxProbes.Handle("/started", handler(handleStarted))
@@ -35,7 +36,7 @@ func StartAttackHttpServer(pid int32, configJson string) int {
 	listener, err := net.Listen("tcp", ":0")
 	if err != nil {
 		log.Err(err).Msg("Failed to start HTTP server.")
-		return 0
+		return 0, fmt.Errorf("failed to open the callback port the Java agent reports the attack status to for JVM with pid %d: %w", pid, err)
 	}
 	port := listener.Addr().(*net.TCPAddr).Port
 	log.Info().Msgf("Listening on port %d", port)
@@ -54,7 +55,7 @@ func StartAttackHttpServer(pid int32, configJson string) int {
 	go func() {
 		_ = http.Serve(listener, serverMuxProbes)
 	}()
-	return port
+	return port, nil
 }
 
 func StopAttackHttpServer(pid int32) {
