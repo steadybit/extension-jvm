@@ -26,8 +26,8 @@ func NewJdbcTemplateException(facade jvm.JavaFacade) action_kit_sdk.Action[Javaa
 func jdbcTemplateExceptionDescribe() action_kit_api.ActionDescription {
 	return action_kit_api.ActionDescription{
 		Id:          ActionIDPrefix + ".spring-jdbctemplate-exception-attack",
-		Label:       "Spring JDBC Template Exception",
-		Description: "Throws an exception in a Spring JDBC Template.",
+		Label:       "Spring JDBC template exception",
+		Description: "Throws an exception in a Spring JDBC template.",
 		Version:     extbuild.GetSemverVersionStringOrUnknown(),
 		Icon:        new(jdbcTemplateExceptionIcon),
 		TargetSelection: new(action_kit_api.TargetSelection{
@@ -86,7 +86,7 @@ func jdbcTemplateExceptionDescribe() action_kit_api.ActionDescription {
 			},
 			{
 				Name:         "jdbcUrl",
-				Label:        "JDBC connection url",
+				Label:        "JDBC connection URL",
 				Description:  new("Which JDBC connection should be attacked?"),
 				Type:         action_kit_api.ActionParameterTypeString,
 				DefaultValue: new("*"),

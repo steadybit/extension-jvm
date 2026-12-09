@@ -26,7 +26,7 @@ func NewHttpClientDelay(facade jvm.JavaFacade) action_kit_sdk.Action[JavaagentAc
 func httpClientDelayDescribe() action_kit_api.ActionDescription {
 	return action_kit_api.ActionDescription{
 		Id:          ActionIDPrefix + ".spring-httpclient-delay-attack",
-		Label:       "Spring Http Client Delay",
+		Label:       "Spring HTTP client delay",
 		Description: "Delays a response from a RestTemplate or WebClient by the given duration.",
 		Version:     extbuild.GetSemverVersionStringOrUnknown(),
 		Icon:        new(springHttpDelayIcon),
@@ -79,7 +79,7 @@ func httpClientDelayDescribe() action_kit_api.ActionDescription {
 			},
 			{
 				Name:        "httpMethods",
-				Label:       "Http Methods",
+				Label:       "HTTP methods",
 				Description: new("Which HTTP methods should be attacked?"),
 				Type:        action_kit_api.ActionParameterTypeStringArray,
 				Required:    new(false),
@@ -89,7 +89,7 @@ func httpClientDelayDescribe() action_kit_api.ActionDescription {
 			},
 			{
 				Name:         "hostAddress",
-				Label:        "Host Address",
+				Label:        "Host address",
 				Description:  new("Request to which host address should be attacked?"),
 				Type:         action_kit_api.ActionParameterTypeString,
 				DefaultValue: new("*"),
@@ -109,7 +109,7 @@ func httpClientDelayDescribe() action_kit_api.ActionDescription {
 			},
 			{
 				Name:         "urlPath",
-				Label:        "Path Pattern",
+				Label:        "Path pattern",
 				Description:  new("Which URL path should be attacked? Supports Spring Ant-style path patterns (e.g. /api/**)."),
 				Type:         action_kit_api.ActionParameterTypeString,
 				DefaultValue: new("/**"),

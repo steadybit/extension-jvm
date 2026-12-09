@@ -26,8 +26,8 @@ func NewJdbcTemplateDelay(facade jvm.JavaFacade) action_kit_sdk.Action[Javaagent
 func jdbcTemplateDelayDescribe() action_kit_api.ActionDescription {
 	return action_kit_api.ActionDescription{
 		Id:          ActionIDPrefix + ".spring-jdbctemplate-delay-attack",
-		Label:       "Spring JDBC Template Delay",
-		Description: "Delay a Spring JDBC Template response by the given duration.",
+		Label:       "Spring JDBC template delay",
+		Description: "Delay a Spring JDBC template response by the given duration.",
 		Version:     extbuild.GetSemverVersionStringOrUnknown(),
 		Icon:        new(jdbcTemplateDelayIcon),
 		TargetSelection: new(action_kit_api.TargetSelection{
@@ -102,7 +102,7 @@ func jdbcTemplateDelayDescribe() action_kit_api.ActionDescription {
 			},
 			{
 				Name:         "jdbcUrl",
-				Label:        "JDBC connection url",
+				Label:        "JDBC connection URL",
 				Description:  new("Which JDBC connection should be attacked?"),
 				Type:         action_kit_api.ActionParameterTypeString,
 				DefaultValue: new("*"),

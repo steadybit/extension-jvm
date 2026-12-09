@@ -26,8 +26,8 @@ func NewControllerException(facade jvm.JavaFacade, spring *SpringDiscovery) acti
 func controllerExceptionDescribe() action_kit_api.ActionDescription {
 	return action_kit_api.ActionDescription{
 		Id:          ActionIDPrefix + ".spring-mvc-exception-attack",
-		Label:       "Spring Controller Exception",
-		Description: "Throw an exception in an Spring MVC controller method",
+		Label:       "Spring controller exception",
+		Description: "Throw an exception in a Spring MVC controller method.",
 		Version:     extbuild.GetSemverVersionStringOrUnknown(),
 		Icon:        new(controllerExceptionIcon),
 		TargetSelection: new(action_kit_api.TargetSelection{
