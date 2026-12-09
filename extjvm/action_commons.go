@@ -133,7 +133,7 @@ func (j *javaagentAction) Start(_ context.Context, state *JavaagentActionState) 
 	} else if state.ValidateAdviceApplied && status.AdviceApplied != "APPLIED" {
 		return &action_kit_api.StartResult{
 			Error: new(action_kit_api.ActionKitError{
-				Title:  "The given class and method did not match anything in the target JVM.",
+				Title:  "The given class and method did not match anything in the target JVM",
 				Status: extutil.Ptr(action_kit_api.Failed),
 			}),
 		}, nil

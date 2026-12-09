@@ -42,7 +42,7 @@ func Test_Start_reflects_status_reported_by_javaagent(t *testing.T) {
 			validate:      true,
 			callbackPath:  "/started",
 			callbackBody:  "NOT_APPLIED",
-			wantFailTitle: "The given class and method did not match anything in the target JVM.",
+			wantFailTitle: "The given class and method did not match anything in the target JVM",
 		},
 		{
 			name:         "advice not applied is tolerated without validation",
