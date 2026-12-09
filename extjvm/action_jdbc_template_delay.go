@@ -27,7 +27,7 @@ func jdbcTemplateDelayDescribe() action_kit_api.ActionDescription {
 	return action_kit_api.ActionDescription{
 		Id:          ActionIDPrefix + ".spring-jdbctemplate-delay-attack",
 		Label:       "Spring JDBC template delay",
-		Description: "Delay a Spring JDBC Template response by the given duration.",
+		Description: "Delay a Spring JDBC template response by the given duration.",
 		Version:     extbuild.GetSemverVersionStringOrUnknown(),
 		Icon:        new(jdbcTemplateDelayIcon),
 		TargetSelection: new(action_kit_api.TargetSelection{

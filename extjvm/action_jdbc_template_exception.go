@@ -27,7 +27,7 @@ func jdbcTemplateExceptionDescribe() action_kit_api.ActionDescription {
 	return action_kit_api.ActionDescription{
 		Id:          ActionIDPrefix + ".spring-jdbctemplate-exception-attack",
 		Label:       "Spring JDBC template exception",
-		Description: "Throws an exception in a Spring JDBC Template.",
+		Description: "Throws an exception in a Spring JDBC template.",
 		Version:     extbuild.GetSemverVersionStringOrUnknown(),
 		Icon:        new(jdbcTemplateExceptionIcon),
 		TargetSelection: new(action_kit_api.TargetSelection{
