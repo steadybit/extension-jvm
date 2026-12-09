@@ -12,7 +12,7 @@ import (
 var (
 	patternAttribute = action_kit_api.ActionParameter{
 		Name:        "pattern",
-		Label:       "Request Mapping",
+		Label:       "Request mapping",
 		Description: new("Which request mapping pattern should be used to match the requests?"),
 		Type:        action_kit_api.ActionParameterTypeString,
 		Required:    new(true),
@@ -24,7 +24,7 @@ var (
 	}
 	methodAttribute = action_kit_api.ActionParameter{
 		Name:               "method",
-		Label:              "Http Method",
+		Label:              "HTTP method",
 		Description:        new("Which HTTP method should be attacked?"),
 		Type:               action_kit_api.ActionParameterTypeString,
 		Options:            methodsOptions,
@@ -34,7 +34,7 @@ var (
 	}
 	methodsAttribute = action_kit_api.ActionParameter{
 		Name:         "methods",
-		Label:        "Http Methods",
+		Label:        "HTTP methods",
 		Description:  new("Which HTTP methods should be attacked?"),
 		Type:         action_kit_api.ActionParameterTypeStringArray,
 		Required:     new(true),

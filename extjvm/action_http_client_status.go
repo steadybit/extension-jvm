@@ -26,7 +26,7 @@ func NewHttpClientStatus(facade jvm.JavaFacade) action_kit_sdk.Action[JavaagentA
 func httpClientStatusDescribe() action_kit_api.ActionDescription {
 	return action_kit_api.ActionDescription{
 		Id:          ActionIDPrefix + ".spring-httpclient-status-attack",
-		Label:       "Spring Http Client Status",
+		Label:       "Spring HTTP client status",
 		Description: "Returns the given status code for a RestTemplate or WebClient call. The original call is not executed.",
 		Version:     extbuild.GetSemverVersionStringOrUnknown(),
 		Icon:        new(springHttpStatusIcon),
@@ -63,17 +63,17 @@ func httpClientStatusDescribe() action_kit_api.ActionDescription {
 			},
 			{
 				Name:        "failureCauses",
-				Label:       "Failure Types",
+				Label:       "Failure types",
 				Description: new("What HTTP client behavior should be simulated? If multiple are selected, one will be chosen randomly for every request."),
 				Type:        action_kit_api.ActionParameterTypeStringArray,
 				Required:    new(false),
 				Options: new([]action_kit_api.ParameterOption{
 					action_kit_api.ExplicitParameterOption{
-						Label: "Protocol & Network Errors",
+						Label: "Protocol & network errors",
 						Value: "ERROR",
 					},
 					action_kit_api.ExplicitParameterOption{
-						Label: "Request Timeouts",
+						Label: "Request timeouts",
 						Value: "TIMEOUT",
 					},
 					action_kit_api.ExplicitParameterOption{
@@ -120,7 +120,7 @@ func httpClientStatusDescribe() action_kit_api.ActionDescription {
 			},
 			{
 				Name:        "httpMethods",
-				Label:       "Http Methods",
+				Label:       "HTTP methods",
 				Description: new("Which HTTP methods should be attacked?"),
 				Type:        action_kit_api.ActionParameterTypeStringArray,
 				Required:    new(false),
@@ -130,7 +130,7 @@ func httpClientStatusDescribe() action_kit_api.ActionDescription {
 			},
 			{
 				Name:         "hostAddress",
-				Label:        "Host Address",
+				Label:        "Host address",
 				Description:  new("Request to which host address should be attacked?"),
 				Type:         action_kit_api.ActionParameterTypeString,
 				DefaultValue: new("*"),
@@ -150,7 +150,7 @@ func httpClientStatusDescribe() action_kit_api.ActionDescription {
 			},
 			{
 				Name:         "urlPath",
-				Label:        "Path Pattern",
+				Label:        "Path pattern",
 				Description:  new("Which URL path should be attacked? Supports Spring Ant-style path patterns (e.g. /api/**)."),
 				Type:         action_kit_api.ActionParameterTypeString,
 				DefaultValue: new("/**"),

@@ -324,35 +324,35 @@ func (j *jvmDiscovery) DescribeAttributes() []discovery_kit_api.AttributeDescrip
 		{
 			Attribute: "jvm-instance.name",
 			Label: discovery_kit_api.PluralLabel{
-				One:   "Instance Name",
-				Other: "Instance Names",
+				One:   "Instance name",
+				Other: "Instance names",
 			},
 		},
 		{
 			Attribute: "instance.type",
 			Label: discovery_kit_api.PluralLabel{
-				One:   "Instance Type",
-				Other: "Instance Types",
+				One:   "Instance type",
+				Other: "Instance types",
 			},
 		}, {
 			Attribute: "instance.hostname",
 			Label: discovery_kit_api.PluralLabel{
-				One:   "Instance Hostname",
-				Other: "Instance Hostnames",
+				One:   "Instance hostname",
+				Other: "Instance hostnames",
 			},
 		},
 		{
 			Attribute: "process.pid",
 			Label: discovery_kit_api.PluralLabel{
-				One:   "Process Pid",
-				Other: "Process Pids",
+				One:   "Process PID",
+				Other: "Process PIDs",
 			},
 		},
 		{
 			Attribute: "k8s.container.name",
 			Label: discovery_kit_api.PluralLabel{
-				One:   "container name",
-				Other: "container names",
+				One:   "Container name",
+				Other: "Container names",
 			},
 		},
 		{
@@ -372,8 +372,8 @@ func (j *jvmDiscovery) DescribeAttributes() []discovery_kit_api.AttributeDescrip
 		{
 			Attribute: "k8s.deployment",
 			Label: discovery_kit_api.PluralLabel{
-				One:   "deployment name",
-				Other: "deployment names",
+				One:   "Deployment name",
+				Other: "Deployment names",
 			},
 		},
 	}

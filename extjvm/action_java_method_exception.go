@@ -27,7 +27,7 @@ func NewJavaMethodException(facade jvm.JavaFacade) action_kit_sdk.Action[Javaage
 func methodExceptionDescribe() action_kit_api.ActionDescription {
 	return action_kit_api.ActionDescription{
 		Id:          ActionIDPrefix + ".java-method-exception-attack",
-		Label:       "Java Method Exception",
+		Label:       "Java method exception",
 		Description: "Throw an exception in an public Java method.",
 		Version:     extbuild.GetSemverVersionStringOrUnknown(),
 		Icon:        new(javaMethodExceptionIcon),
@@ -55,21 +55,21 @@ func methodExceptionDescribe() action_kit_api.ActionDescription {
 		Parameters: []action_kit_api.ActionParameter{
 			{
 				Name:        "className",
-				Label:       "Class Name",
+				Label:       "Class name",
 				Description: new("Which Java class should be attacked?"),
 				Type:        action_kit_api.ActionParameterTypeString,
 				Required:    new(true),
 			},
 			{
 				Name:        "methodName",
-				Label:       "Method Name",
+				Label:       "Method name",
 				Description: new("Which public method should be attacked?"),
 				Type:        action_kit_api.ActionParameterTypeString,
 				Required:    new(true),
 			},
 			{
 				Name:         "validate",
-				Label:        "Fail if Class or Method Is Missing",
+				Label:        "Fail if class or method is missing",
 				Description:  new("Should the action fail if the specified class and method could not be found?"),
 				Type:         action_kit_api.ActionParameterTypeBoolean,
 				DefaultValue: new("true"),

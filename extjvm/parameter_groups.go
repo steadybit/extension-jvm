@@ -7,7 +7,7 @@ import "github.com/steadybit/action-kit/go/action_kit_api/v2"
 
 // groupTrafficFilter holds what decides which calls an attack hits. Unchanged, every matching call is hit: the
 // filters default to "any" and the erroneous call rate to 100%.
-const groupTrafficFilter = "Traffic Filter"
+const groupTrafficFilter = "Traffic filter"
 
 var (
 	outgoingRequestsFilterGroup = action_kit_api.ParameterGroup{

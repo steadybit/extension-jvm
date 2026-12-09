@@ -18,7 +18,7 @@ import (
 var (
 	erroneousCallRate = action_kit_api.ActionParameter{
 		Name:         "erroneousCallRate",
-		Label:        "Erroneous Call Rate",
+		Label:        "Erroneous call rate",
 		Description:  new("How many percent of requests should trigger an exception?"),
 		Type:         action_kit_api.ActionParameterTypePercentage,
 		MinValue:     new(0),
@@ -30,7 +30,7 @@ var (
 	}
 	targetSelectionTemplates = []action_kit_api.TargetSelectionTemplate{
 		{
-			Label:       "instance name",
+			Label:       "Instance name",
 			Description: new("Find instance by name."),
 			Query:       "jvm-instance.name=\"\"",
 		},

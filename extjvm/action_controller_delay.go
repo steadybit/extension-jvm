@@ -26,7 +26,7 @@ func NewControllerDelay(facade jvm.JavaFacade, spring *SpringDiscovery) action_k
 func controllerDelayDescribe() action_kit_api.ActionDescription {
 	return action_kit_api.ActionDescription{
 		Id:          ActionIDPrefix + ".spring-mvc-delay-attack",
-		Label:       "Spring Controller Delay",
+		Label:       "Spring controller delay",
 		Description: "Delay a Spring MVC controller http response by the given duration.",
 		Version:     extbuild.GetSemverVersionStringOrUnknown(),
 		Icon:        new(controllerDelayIcon),
