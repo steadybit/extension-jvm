@@ -410,7 +410,7 @@ func (f *defaultJavaFacade) sendCommand(javaVm JavaVm, command string, args stri
 	// Commands must end with newline
 	if _, err = fmt.Fprintf(conn, "%s:%s\n", command, args); err != nil {
 		log.Error().Msgf("Error sending command '%s:%s' to JVM %d: %s", command, args, javaVm.Pid(), err)
-		return nil, fmt.Errorf("error sending command '%s:%s': %w", command, args, err)
+		return nil, fmt.Errorf("error sending command \"%s:%s\": %w", command, args, err)
 	}
 
 	// First byte is always the return code
@@ -421,7 +421,7 @@ func (f *defaultJavaFacade) sendCommand(javaVm JavaVm, command string, args stri
 	if rcByte[0] == 0 {
 		return handler(utfbom.SkipOnly(conn))
 	} else {
-		return nil, fmt.Errorf("command '%s:%s' returned rc: %d", command, args, rcByte[0])
+		return nil, fmt.Errorf("command \"%s:%s\" returned rc: %d", command, args, rcByte[0])
 	}
 }
 

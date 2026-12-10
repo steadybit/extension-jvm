@@ -174,7 +174,7 @@ func extractDuration(request action_kit_api.PrepareActionRequestBody) (time.Dura
 func extractPid(request action_kit_api.PrepareActionRequestBody) (int32, error) {
 	pids := request.Target.Attributes["process.pid"]
 	if len(pids) == 0 {
-		return 0, errors.New("attribute 'process.pid' is required")
+		return 0, errors.New("attribute \"process.pid\" is required")
 	}
 	return extutil.ToInt32(pids[0]), nil
 }

@@ -29,7 +29,7 @@ var (
 		Type:               action_kit_api.ActionParameterTypeString,
 		Options:            methodsOptions,
 		Deprecated:         new(true),
-		DeprecationMessage: new("Use the 'HTTP methods' parameter instead."),
+		DeprecationMessage: new("Use the \"HTTP methods\" parameter instead."),
 		Group:              new(groupTrafficFilter),
 	}
 	methodsAttribute = action_kit_api.ActionParameter{
