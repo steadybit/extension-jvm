@@ -72,7 +72,7 @@ jobs:
       # Keep in sync with go_version of the snyk-test and snyk-monitor jobs.
       - uses: actions/setup-go@v7
         with:
-          go-version: '1.26'
+          go-version: '1.27'
           check-latest: true
 
       - name: Set up JDK 21
@@ -195,7 +195,7 @@ jobs:
       command: test
       container_image: ghcr.io/${{ github.repository }}:latest
       # Keep in sync with setup-go in the audit job: Snyk takes the stdlib version of the Go scan from this toolchain.
-      go_version: '1.26'
+      go_version: '1.27'
     secrets:
       SNYK_TOKEN: ${{ secrets.SNYK_TOKEN }}
 
@@ -208,7 +208,7 @@ jobs:
       command: monitor
       container_image: ghcr.io/${{ github.repository }}:latest
       # Keep in sync with setup-go in the audit job: Snyk takes the stdlib version of the Go scan from this toolchain.
-      go_version: '1.26'
+      go_version: '1.27'
       target_ref: latest
     secrets:
       SNYK_TOKEN: ${{ secrets.SNYK_TOKEN }}
@@ -234,7 +234,8 @@ jobs:
 
       - uses: actions/setup-go@v7
         with:
-          go-version: '^1.26.5'
+          go-version: '1.27'
+          check-latest: true
 
       - name: Export GPG key
         env:
