@@ -1,9 +1,13 @@
 # Changelog
 
-## Unreleased
+## v1.4.5
 
-- fix: texts quote values and labels with double quotes instead of single quotes
+- chore: fail prepare when the attack callback port cannot be opened
+- ci: build, test and Snyk-scan with Go 1.27
+- fix: double quotes instead of single quotes in texts users read (#514)
 - fix: sentence case for all user-visible labels, following the [wording guide](https://github.com/steadybit/extension-kit/blob/main/docs/wording.md)
+- fix: sentence case for all user-visible texts (#513)
+- fix: texts quote values and labels with double quotes instead of single quotes
 
 ## v1.4.4
 
