@@ -2,6 +2,8 @@
 
 ## v1.4.5
 
+_Not published: the release build failed the Snyk check on github.com/getkin/kin-openapi v0.153.0. These changes ship with v1.4.6._
+
 - chore: fail prepare when the attack callback port cannot be opened
 - ci: build, test and Snyk-scan with Go 1.27
 - fix: double quotes instead of single quotes in texts users read (#514)
