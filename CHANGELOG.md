@@ -1,5 +1,9 @@
 # Changelog
 
+## v1.4.7
+
+- chore(deps): bump golang.org/x/sys from 0.50.0 to 0.51.0
+
 ## v1.4.6
 
 - chore(deps): bump github.com/getkin/kin-openapi to v0.154.0
