@@ -242,6 +242,9 @@ func testMvcException(t *testing.T, _ *e2e.Minikube, e *e2e.Extension) {
 }
 
 func testHttpClientDelay(t *testing.T, _ *e2e.Minikube, e *e2e.Extension) {
+	// github.com pages can take over 5s when uncached, which exceeds the 3s timeout of the e2e rest client
+	const path = "/http/resttemplate?url=https://github.com/robots.txt"
+
 	tests := []struct {
 		name          string
 		delay         uint64
@@ -303,16 +306,16 @@ func testHttpClientDelay(t *testing.T, _ *e2e.Minikube, e *e2e.Extension) {
 			springBootSample.AssertIsReachable(t, true)
 
 			//measure customer endpoint
-			unaffectedLatency, err := springBootSample.MeasureUnaffectedLatencyOnPath(200, "/http/resttemplate?url=https://github.com/steadybit")
+			unaffectedLatency, err := springBootSample.MeasureUnaffectedLatencyOnPath(200, path)
 			require.NoError(t, err, "failed to measure customers endpoint")
 
 			action, err := e.RunAction(extjvm.ActionIDPrefix+".spring-httpclient-delay-attack", getTarget(t, e), config, nil)
 			defer func() { _ = action.Cancel() }()
 			require.NoError(t, err)
 			if tt.expectedDelay {
-				springBootSample.AssertLatencyOnPath(t, getMinLatency(unaffectedLatency, config.Delay), getMaxLatency(unaffectedLatency, config.Delay), "/http/resttemplate?url=https://github.com/steadybit", unaffectedLatency)
+				springBootSample.AssertLatencyOnPath(t, getMinLatency(unaffectedLatency, config.Delay), getMaxLatency(unaffectedLatency, config.Delay), path, unaffectedLatency)
 			} else {
-				springBootSample.AssertLatencyOnPath(t, 1*time.Millisecond, unaffectedLatency*2, "/http/resttemplate?url=https://github.com/steadybit", 0)
+				springBootSample.AssertLatencyOnPath(t, 1*time.Millisecond, unaffectedLatency*2, path, 0)
 			}
 			require.NoError(t, action.Cancel())
 		})
