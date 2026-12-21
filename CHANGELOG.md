@@ -1,5 +1,20 @@
 # Changelog
 
+## v1.4.8
+
+### Dependency updates
+
+- github.com/steadybit/discovery-kit/go/discovery_kit_api v1.8.0 → v1.9.0
+- golang.org/x/crypto v0.59.0 → v0.61.0
+- golang.org/x/net v0.63.0 → v0.65.0
+- golang.org/x/term v0.48.0 → v0.49.0
+- golang.org/x/text v0.44.0 → v0.45.0
+- k8s.io/api v0.37.3 → v0.37.4
+- k8s.io/apimachinery v0.37.3 → v0.37.4
+- k8s.io/client-go v0.37.3 → v0.37.4
+- k8s.io/streaming v0.37.3 → v0.37.4
+- runc v1.6.0 → v1.6.1
+
 ## v1.4.7
 
 - chore(deps): bump golang.org/x/sys from 0.50.0 to 0.51.0
