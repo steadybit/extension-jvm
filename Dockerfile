@@ -62,6 +62,8 @@ ENV STEADYBIT_EXTENSION_NSMOUNT_PATH="/nsmount"
 RUN groupadd --gid $USER_GID $USERNAME \
     && useradd --uid $USER_UID --gid $USER_GID -m $USERNAME
 
+# The CI passes the build date as APT_REFRESH, so rebuilding the same commit on a later day refreshes the OS packages.
+ARG APT_REFRESH
 RUN apt-get -qq update \
     && apt-get -qq upgrade -y \
     && apt-get -y autoremove \
