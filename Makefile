@@ -85,7 +85,11 @@ run: tidy build
 .PHONY: container
 container:
 	mvn clean package -DskipTests -f ./javaagents/pom.xml
-	docker buildx build --build-arg BUILD_WITH_COVERAGE="true" --build-arg SKIP_LICENSES_REPORT="true" -t extension-jvm:latest --output=type=docker .
+	BUILD_WITH_COVERAGE=true SKIP_LICENSES_REPORT=true IMAGE_REPOSITORY=extension-jvm IMAGE_TAG=latest \
+		IMAGE_ARCH=$$(docker version --format '{{.Server.Arch}}') \
+		GORELEASER_CURRENT_TAG=$$(git describe --tags --abbrev=0 --match='v[0-9]*.[0-9]*.[0-9]*') \
+		goreleaser release --clean --snapshot --skip=sign,archive,nfpm,sbom
+	docker tag extension-jvm:latest-$$(docker version --format '{{.Server.Arch}}') extension-jvm:latest
 
 ## matrix: run the attack support matrix suite (BM-13107) and regenerate e2e/matrix/RESULTS.md
 .PHONY: matrix
