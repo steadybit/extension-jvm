@@ -191,6 +191,8 @@ jobs:
         id: version
         # goreleaser gets the tag to build from here: the helm chart tags in this repository are no versions,
         # and a build of main has no tag of its own. Its version mirrors goreleaser's snapshot template.
+        env:
+          PR_NUMBER: ${{ github.event.pull_request.number }}
         run: |
           latest=$(git describe --tags --abbrev=0 --match='v[0-9]*.[0-9]*.[0-9]*' 2>/dev/null || echo "v0.0.0")
           {
@@ -200,6 +202,7 @@ jobs:
               echo "image_tag_alias=latest"
             elif [ "${GITHUB_EVENT_NAME}" = "pull_request" ]; then
               echo "current_tag=${latest}"
+              echo "image_tag=pr-${PR_NUMBER}"
             else
               IFS=. read -r maj min pat <<<"${latest#v}"
               echo "current_tag=v${maj}.${min}.$((pat + 1))-$(git log -1 --format=%ct)-next"
