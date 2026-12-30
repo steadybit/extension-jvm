@@ -6,6 +6,7 @@ before:
 
 release:
   prerelease: "false"
+  disable: '{{ envOrDefault "RELEASE_DISABLED" "false" }}'
 
 git:
   ignore_tags:
@@ -41,6 +42,8 @@ checksum:
 snapshot:
   version_template: "{{ incpatch .Version }}-{{ .CommitTimestamp }}-next"
 changelog:
+  # Only a release needs the notes.
+  disable: '{{ envOrDefault "RELEASE_DISABLED" "false" }}'
   sort: asc
   filters:
     exclude:
@@ -100,3 +103,29 @@ nfpms:
           - runc
           - libcap
 
+dockers_v2:
+  - images:
+      - '{{ envOrDefault "IMAGE_REPOSITORY" "ghcr.io/steadybit/extension-jvm" }}'
+    tags:
+      - '{{ envOrDefault "IMAGE_TAG" .Version }}'
+      - '{{ envOrDefault "IMAGE_TAG_ALIAS" "" }}'
+    platforms:
+      - '{{ if ne (envOrDefault "IMAGE_ARCH" "amd64") "amd64" }}{{ else }}linux/amd64{{ end }}'
+      - '{{ if ne (envOrDefault "IMAGE_ARCH" "arm64") "arm64" }}{{ else }}linux/arm64{{ end }}'
+    extra_files:
+      - licenses
+      - dist/nsmount.amd64
+      - dist/nsmount.arm64
+      - javaagents/download/target/javaagent
+    labels:
+      org.opencontainers.image.created: "{{ .Date }}"
+      org.opencontainers.image.description: "A Steadybit extension for jvm applications based actions (discovery / attacks)"
+      org.opencontainers.image.licenses: "MIT"
+      org.opencontainers.image.revision: "{{ .FullCommit }}"
+      org.opencontainers.image.source: "https://github.com/steadybit/extension-jvm"
+      org.opencontainers.image.title: "extension-jvm"
+      org.opencontainers.image.url: "https://github.com/steadybit/extension-jvm"
+      org.opencontainers.image.version: '{{ if .IsSnapshot }}{{ .Version }}{{ else }}{{ .Tag }}{{ end }}'
+    build_args:
+      VERSION: "{{ .Version }}"
+      REVISION: "{{ .FullCommit }}"
